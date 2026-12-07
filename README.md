@@ -2,8 +2,6 @@
 
 Aplicação didática em Django para reservar laboratórios de informática, com métricas de negócio e HTTP coletadas por Prometheus e painel provisionado no Grafana.
 
-> **Adaptação pedida para o passo 9:** o enunciado usa Node Exporter para uma VM Linux. Este projeto usa o `windows_exporter` instalado no Windows físico onde o Docker Desktop está rodando. Assim, CPU, memória e discos exibidos no painel são os da máquina Windows hospedeira. Se o computador hospedeiro for Linux, consulte a seção “Se a máquina física for Linux”.
-
 ## O que o sistema faz
 
 - Lista e permite cadastrar laboratórios; três exemplos são criados automaticamente.
