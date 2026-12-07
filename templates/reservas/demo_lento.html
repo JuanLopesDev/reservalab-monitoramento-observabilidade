@@ -1,0 +1,3 @@
+{% extends 'reservas/base.html' %}
+{% block title %}Rota lenta · ReservaLab{% endblock %}
+{% block content %}<section class="demo-page"><a class="back" href="{% url 'painel' %}">← Voltar para agenda</a><article class="demo-card success-demo"><span class="demo-symbol">◷</span><div class="eyebrow">DEMONSTRAÇÃO DE OBSERVABILIDADE</div><h1>Rota lenta concluída</h1><p>Esta página foi carregada após uma espera intencional de <strong>3 segundos</strong>. A requisição pode ser observada nas métricas de duração e latência.</p><div class="demo-meta"><span>HTTP <strong>200</strong></span><span>Rota <code>/demo/lento/</code></span></div><a class="button primary" href="http://localhost:3000" target="_blank" rel="noreferrer">Abrir Grafana ↗</a></article></section>{% endblock %}

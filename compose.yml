@@ -1,0 +1,55 @@
+services:
+  web:
+    build: .
+    container_name: reservas-web
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-chave-local-apenas-para-estudo}
+      DJANGO_DEBUG: "1"
+      ALLOWED_HOSTS: localhost,127.0.0.1,web
+      TZ: America/Sao_Paulo
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app/data
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.13.6-distroless
+    container_name: reservas-prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle
+    ports:
+      - "9090:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      - web
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.3.1-ubuntu
+    container_name: reservas-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
+  prometheus_data:
+  grafana_data:

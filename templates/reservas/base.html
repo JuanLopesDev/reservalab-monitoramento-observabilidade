@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ReservaLab{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'reservas/app.css' %}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{% url 'painel' %}"><span class="brand-mark">R</span> Reserva<span>Lab</span></a><nav><a href="{% url 'painel' %}">Reservas</a><a href="{% url 'criar_recurso' %}">Laboratórios</a><a href="http://localhost:3000" target="_blank" rel="noreferrer">Observabilidade ↗</a></nav></header>
+  <main class="shell">
+    {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>ReservaLab <span>•</span> Sistema de reservas e monitoramento</footer>
+</body>
+</html>

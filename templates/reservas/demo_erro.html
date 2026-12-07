@@ -1,0 +1,3 @@
+{% extends 'reservas/base.html' %}
+{% block title %}Erro planejado · ReservaLab{% endblock %}
+{% block content %}<section class="demo-page"><a class="back" href="{% url 'painel' %}">← Voltar para agenda</a><article class="demo-card error-demo"><span class="demo-symbol">!</span><div class="eyebrow">DEMONSTRAÇÃO DE OBSERVABILIDADE</div><h1>Erro HTTP 500 planejado</h1><p>Esta resposta de erro foi gerada de propósito para demonstrar como falhas aparecem nos logs e nas métricas HTTP.</p><div class="demo-meta"><span>HTTP <strong>500</strong></span><span>Rota <code>/demo/erro/</code></span></div><a class="button secondary" href="{% url 'painel' %}">Voltar ao sistema</a></article></section>{% endblock %}

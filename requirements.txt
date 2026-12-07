@@ -1,0 +1,2 @@
+Django==5.2.8
+prometheus-client==0.23.1

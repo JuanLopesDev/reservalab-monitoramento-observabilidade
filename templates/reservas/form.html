@@ -1,0 +1,24 @@
+{% extends 'reservas/base.html' %}
+{% block title %}{{ titulo }} · ReservaLab{% endblock %}
+{% block content %}
+<div class="form-page {% if form.fields.recurso %}reservation-page{% else %}resource-page{% endif %}">
+  <a class="back" href="{% url voltar %}">← Voltar para agenda</a>
+  <header class="form-heading"><div class="eyebrow">RESERVALAB <span>· {% if form.fields.recurso %}AGENDA{% else %}ESTRUTURA{% endif %}</span></div><h1>{{ titulo }}</h1><p class="form-intro">{% if form.fields.recurso %}Escolha o laboratório e defina quando ele será usado. Conflitos de horário são verificados automaticamente.{% else %}Cadastre um laboratório para disponibilizá-lo na agenda de reservas.{% endif %}</p></header>
+  <form method="post" class="form-card">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors"><strong>Não foi possível salvar</strong>{{ form.non_field_errors }}</div>{% endif %}
+    {% if form.fields.recurso %}
+      <section class="form-section"><div class="section-kicker"><span class="section-icon">01</span><div><h2>Responsável e laboratório</h2><p>Identifique quem usará o espaço.</p></div></div><div class="form-grid-two">
+        {% for field in form %}{% if field.name == 'recurso' or field.name == 'responsavel' or field.name == 'email' %}<div class="form-row {% if field.name == 'recurso' %}span-two{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<b>*</b>{% endif %}</label>{{ field }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endif %}{% endfor %}
+      </div></section>
+      <section class="form-section period-section"><div class="section-kicker"><span class="section-icon">02</span><div><h2>Período da reserva</h2><p>Use o calendário e selecione os horários de início e término.</p></div></div><div class="period-grid">
+        <div class="period-card"><div class="period-title"><span>↗</span><strong>Início</strong></div><div class="period-fields">{% for field in form %}{% if field.name == 'data_inicio' or field.name == 'hora_inicio' %}<div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<b>*</b>{% endif %}</label>{{ field }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endif %}{% endfor %}</div></div>
+        <div class="period-card"><div class="period-title"><span>↘</span><strong>Término</strong></div><div class="period-fields">{% for field in form %}{% if field.name == 'data_fim' or field.name == 'hora_fim' %}<div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<b>*</b>{% endif %}</label>{{ field }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endif %}{% endfor %}</div></div>
+      </div><p class="period-note">▣ O navegador abre o calendário e o seletor de horário. A reserva pode terminar em outro dia.</p></section>
+      <section class="form-section purpose-section">{% with field=form.finalidade %}<div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}<small class="hint">Descreva brevemente a aula ou atividade prevista.</small></div>{% endwith %}</section>
+    {% else %}
+      <section class="form-section"><div class="section-kicker"><span class="section-icon">01</span><div><h2>Dados do laboratório</h2><p>Informe o nome e a capacidade do espaço.</p></div></div><div class="form-grid-two">{% for field in form %}<div class="form-row {% if field.name == 'descricao' %}span-two{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<b>*</b>{% endif %}</label>{{ field }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}{% if field.help_text %}<small class="hint">{{ field.help_text }}</small>{% endif %}</div>{% endfor %}</div></section>
+    {% endif %}
+    <div class="form-actions"><a class="button secondary" href="{% url voltar %}">Cancelar</a><button class="button primary" type="submit">{% if form.fields.recurso %}Confirmar reserva{% else %}Cadastrar laboratório{% endif %}<span aria-hidden="true">→</span></button></div>
+  </form>
+</div>
+{% endblock %}
